@@ -21,26 +21,28 @@ Coverage-point bin associates a name and a count with a sequence of value or a s
 
 Bins can be created implicitly(automatic) or explicitly.  
 
-1. **Automatic or Implicit bins** 
+**1. Automatic or Implicit bins** 
  
 While defining cover point, if you are not specifing any bins, then it creates automatic bins for cover points. The number of bins created can be controlled by `auto_bin_max` parameter.  
-**Syntax**  
+
+* **Syntax:**    
 `Coverpoint_name: coverpoint variable;`
 
-2. **Explicit bins**
+**2. Explicit bins**
 
 `bins` keyword is used to declare the bins explicitly to a variable.  
  
-Explicit bin creation is recommended method. Not all values are interesting or relevant in a cover point, so when an user knows the exact values going to cover, then an user can use explicit bins. Explicit bins are declared within curly braces { } along with the bins keyword followed by bin name and variable value/range, immediately after the coverpoint identifier.
+Explicit bin creation is recommended method. Not all values are interesting or relevant in a cover point, so when an user knows the exact values going to cover, then an user can use explicit bins. Explicit bins are declared within curly braces { } along with the bins keyword followed by bin name and variable value/range, immediately after the coverpoint identifier.  
+
 * **Syntax:**  
 `Coverpoint_name: coverpoint variable{bins bin_name = {values};}` 
 
 
-3. **Transition bins**  
+**3. Transition bins**  
 
 Transitional functional point bin is used to examine the legal transitions of a value. SystemVerilog allows to specifies one or more sets of ordered value transitions of the coverage point.  
 
-**Syntax**   
+* **Syntax:**
 
     covergroup cg;
         c1: coverpoint a;   
@@ -50,40 +52,42 @@ Transitional functional point bin is used to examine the legal transitions of a 
     endgroup  
 
 
-Type of Transitions:
+**Type of Transitions:**
 
-1. Single Value Transition
-2. Sequence Of Transitions
-3. Set Of Transitions
-4. Consecutive Repetitions
-5. Range Of Repetition
-6. Goto Repetition
-7. Non Consecutive Repetition
+1. Single Value Transition  
+2. Sequence Of Transitions  
+3. Set Of Transitions  
+4. Consecutive Repetitions  
+5. Range Of Repetition  
+6. Goto Repetition  
+7. Non Consecutive Repetition  
 
 
-4. **Wildcard bins** 
+
+
+**4. Wildcard bins**
  
  `wildcard` keyword is used for creating multiple states and transitions. In the expression, X, Z, or ? are considered as wildcards for 0 or 1. Wildcard bins can also be defined by transition bins.  
 
-**Syntax**   
+* **Syntax:**   
  
        wildcard bins p = {4’b11??};
       
 
-5. **Ignore bins**  
+**5. Ignore bins**
 
 A set of values or transitions related to a coverage-point can be explicitly excluded from coverage by specifying them as ignore_bins.  
 
-**Syntax**  
+* **Syntax:**
 
       ignore_bins ivals = {value1, value3};    
       ignore_bins itrans = (value1=>value3=>value5);   
 
-6. **Illegal bins**  
+**6. Illegal bins** 
 
 A set of values or transitions associated with a coverage-point can be marked as illegal by specifying them as illegal_bins. All values or transitions associated with illegal bins are excluded from coverage. If an illegal value or transition occurs, a runtime error is issued.  
 
-**Syntax**  
+* **Syntax:**
 
     illegal_bins bad_vals = {value1, value3, value4, value6};   
     illegal_bins bad_trans = (value2=>value1=>value9, value5=>value3);   
