@@ -12,6 +12,7 @@ Coverage-point bin associates a name and a count with a sequence of value or a s
 
 
 * **Types of Bins**
+
 1. Automatic or Implicit bins
 2. Explicit bins
 3. Transition bins
