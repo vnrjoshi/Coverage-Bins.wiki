@@ -62,8 +62,55 @@ Transitional functional point bin is used to examine the legal transitions of a 
 6. Goto Repetition  
 7. Non Consecutive Repetition  
 
+**Single value transition:**  
+Single value transition is specified as < value1 > => < value2 >
 
+* **Syntax:**
+  
+           coverpoint_name: coverpoint variable {bins bin 1 = (value1 => value2);  
+                                             ...    
+                                             bins bin N = (value1 => value2);    
 
+**Sequence of transition:**  
+Sequence of transitions is specified as < value1 > => < value2 > => < value3 > => < value4 >
+
+* **Syntax:**
+     
+           coverpoint_name: coverpoint variable {bins bin 1 = (value 1 => value 2 => value 3);
+                                                ...
+                                                 bins bin N = (value 1 => value 2 => value 3 => value 4);
+
+**Set of transition:**  
+The set of transitions is specified as <transition_set1> => <transition_set2>
+
+* **Syntax:**
+
+        coverpoint_name: coverpoint variable {bins bin 1[] = (transition_set 1 => transition_set N);  
+
+**Consecutive Repetitions:**  
+The range of repetition is specified as <transition_value> [*< repeat_value >]   
+ 
+* **Syntax:** 
+
+         coverpoint_name: coverpoint variable {bins bin 1[] = (transition_value[*< return_value >]);  
+
+**Range of repetition:**  
+The range of repetition can be specified as <transition_value> [*<repeat_range>]   
+
+* **Syntax:**  
+  
+        coverpoint_name: coverpoint variable {bins bin 1[] = (transition_value[*< return_value >]);  
+
+**Goto repetition:**  
+
+* **Syntax:**  
+
+**Non-consecutive repetition:**  
+The non-consecutive repetition can be specified as <transition_value> [= <repeat_range>]
+
+* **Syntax:**  
+  
+         coverpoint_name: coverpoint variable {bins bin 1 = (transition_value[= < repeat_range >]=> value);  
 
 **4. Wildcard bins**
  
@@ -89,6 +136,6 @@ A set of values or transitions associated with a coverage-point can be marked as
 
 * **Syntax:**
 
-    illegal_bins bad_vals = {value1, value3, value4, value6};   
-    illegal_bins bad_trans = (value2=>value1=>value9, value5=>value3);   
+      illegal_bins bad_vals = {value1, value3, value4, value6};   
+      illegal_bins bad_trans = (value2=>value1=>value9, value5=>value3);   
 
