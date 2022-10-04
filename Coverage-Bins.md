@@ -44,12 +44,12 @@ Transitional functional point bin is used to examine the legal transitions of a 
 
 * **Syntax:**
 
-    covergroup cg;
-        c1: coverpoint a;   
-           {   
-           bins u[] = (value1=>value2);   
-           }   
-    endgroup  
+         covergroup cg;
+            c1: coverpoint a;   
+              {   
+              bins u[] = (value1=>value2);   
+              }   
+         endgroup  
 
 
 **Type of Transitions:**
