@@ -24,7 +24,11 @@ Bins can be created implicitly(automatic) or explicitly.
 
 **1. Automatic or Implicit bins** 
  
-While defining cover point, if you are not specifing any bins, then it creates automatic bins for cover points. The number of bins created can be controlled by `auto_bin_max` parameter.  
+While defining cover point, if you are not specifing any bins, then it creates automatic bins for cover points. The number of bins created can be controlled by `auto_bin_max` parameter. 
+
+
+
+ 
 
 * **Syntax:**    
 `Coverpoint_name: coverpoint variable;`
@@ -86,7 +90,7 @@ The set of transitions is specified as <transition_set1> => <transition_set2>
 
 * **Syntax:**
 
-        coverpoint_name: coverpoint variable {bins bin 1[] = (transition_set 1 => transition_set N);  
+        coverpoint_name: coverpoint variable {bins bin 1[] = (transition_set 1 => transition_set 2);  
 
 **Consecutive Repetitions:**  
 The range of repetition is specified as <transition_value> [*< repeat_value >]   
