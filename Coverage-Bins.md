@@ -62,11 +62,11 @@ The below figure shows the output of the implicit bin.
 ![1 imp drawio (5)](https://user-images.githubusercontent.com/113421192/194388611-c3e86b36-6a86-4fba-903d-eed35564e7b3.png)
 
 Here bins will be automatically created, since it has 8 values 8 bins will be created.
-* During 1st iteration a=4, coverage of c1 is(1/8)*100 = 12.50%.  
-* During 2nd iteration a=1, coverage of c1 is(2/8)*100 = 25%.
-* During 3rd iteration a=1, coverage of c1 is(2/8)*100 = 25% (because a=1 is already covered).
-* During 4th iteration a=3, coverage of c1 is(3/8)*100 = 37.50%.
-* During 5th iteration a=5, coverage of c1 is(4/8)*100 = 50%.
+* During 1st iteration a=4, coverage of c1 is (1/8)*100 = 12.50%.  
+* During 2nd iteration a=1, coverage of c1 is (2/8)*100 = 25%. (because in the previous iteration one value has been covered so in this iteration we will consider as 2)
+* During 3rd iteration a=1, coverage of c1 is (2/8)*100 = 25% (because a=1 is already covered).
+* During 4th iteration a=3, coverage of c1 is (3/8)*100 = 37.50%.
+* During 5th iteration a=5, coverage of c1 is (4/8)*100 = 50%.
 
 
 **2. Explicit bins**
@@ -181,7 +181,7 @@ Let's take an example of a single value transition bin for better understanding.
       end  
       endmodule  
 
- In the above example, 2 bins are created for covering the transition of 'a' from 1 to 2 and 3 to 4.  
+ In the above example for the 'a' variable, there are two bins trans_1 and trans_2. 2 bins were created for covering the transition of 'a', from 1 to 2 and 3 to 4.  
   
 **Output:**  
 The below figure shows the output of the single value transition bin. 
@@ -190,7 +190,11 @@ The below figure shows the output of the single value transition bin.
 
 ![1 imp drawio (9)](https://user-images.githubusercontent.com/113421192/194398500-5c95cd3e-1318-4df4-b691-8ae5ce37ba91.png)  
 
-Here for the 'a' variable, there are two bins trans_1 and trans_2. Here there are two transitions, in trans_1 when 'a' hits value 1 it will be in the processing level until it hits value 2. Once 'a' hits value 2 trans_1 will be completed and it gives 50% coverage (average of trans_1 and trans_2). In trans_2 when 'a' hits value 3 it will be in the processing level but it takes the previous coverage (50%). For complete transition 'a' should hit value 4 so that 100% coverage will be achieved. 
+* When val=1 then the coverage will be 0% (because still there is no transition completed)
+* When val=2 then the coverage will be 50% (because the transition from 1 to 2 of trans_1 has been completed that is 100, so the average of val 1 and val 2 is 50%)
+* When val=3 then the coverage will be 50% (because still there is no transition, so it takes the coverage of the previous one)
+* When val=4 then the coverage will be 100% (because the transition from 3 to 4 of trans_2 has been completed)
+
 
 **Sequence of transition:**  
 Sequence of transitions is specified as < value1 > => < value2 > => < value3 > => < value4 >, value 1 is followed by value 2, followed by value 3 and followed by value 4.  
@@ -211,7 +215,7 @@ Let's take an example of a sequence of transition bins for better understanding.
         covergroup cov_grp;  
         c1 : coverpoint a {  
                            bins tran_1 = (1=>2=>3);  
-                           bins tran_2 = (1=>2=>4);  
+                           //bins tran_2 = (1=>2=>4);  
                           }
    
        endgroup  
@@ -284,6 +288,12 @@ The below figure shows the output of the set of a transition bins.
 ![vv drawio (2)](https://user-images.githubusercontent.com/113421192/194472766-83f90add-d130-4522-8377-76d80c1d4575.png)  
 
 ![vv drawio (3)](https://user-images.githubusercontent.com/113421192/194472799-2f97b883-7b73-429d-bc53-bf56b4da2bae.png)
+
+When val=1, the coverage will be 0% (because still the bin transition is not completed)  
+When val=2, the coverage will be 0% (because still the bin transition is not completed)  
+When val=3, the coverage will be 33.33% (because the bin transition is completed)
+When val=4, the coverage will be 66.67% (because the bin transition is completed)  
+When val=5, the coverage will be 100% (because the bin transition is completed)
 
 
 **Consecutive Repetitions:**  
@@ -559,5 +569,5 @@ The below figure shows the output of the illegal bin.
 
 ![vv drawio (5)](https://user-images.githubusercontent.com/113421192/194478484-7fa4f21d-e7d2-4e96-a27d-0e3a80b7ff7f.png)    
 
-In the above example value 7 is considered to be illegal, so when value 7 is hit we will get an error as "Illegal state bin was hit". 
+In the above example value 7 is considered to be illegal, so when value 7 is hit we will get an error as "Illegal state bin was hit ay value=1". 
 
