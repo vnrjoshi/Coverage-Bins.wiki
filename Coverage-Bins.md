@@ -52,7 +52,7 @@ Let's take an example of implicit bin for better understanding.
              end
              endmodule  
 
-In the above code, 
+Here variable 'a' can have 8 values that is [0-7]. In implicit automatically bins are created. 
 
 * **Output:**  
 The below figure shows the output of the implicit bin.
@@ -61,6 +61,12 @@ The below figure shows the output of the implicit bin.
 
 ![1 imp drawio (5)](https://user-images.githubusercontent.com/113421192/194388611-c3e86b36-6a86-4fba-903d-eed35564e7b3.png)
 
+Here bins will be automatically created, since it has 8 values 8 bins will be created.
+* During 1st iteration a=4, coverage of c1 is(1/8)*100 = 12.50%.  
+* During 2nd iteration a=1, coverage of c1 is(2/8)*100 = 25%.
+* During 3rd iteration a=1, coverage of c1 is(2/8)*100 = 25% (because a=1 is already covered).
+* During 4th iteration a=3, coverage of c1 is(3/8)*100 = 37.50%.
+* During 5th iteration a=5, coverage of c1 is(4/8)*100 = 50%.
 
 
 **2. Explicit bins**
@@ -98,13 +104,24 @@ Let's take an example of explicit bin for better understanding.
        end    
        endmodule  
   
+Here variable 'a' can have 8 values that is [0-7], for 'a' variable c1 is the coverpoint which has two bins- b1=2 and b2=3.      
+When 'a' gets any of this bin value that particular bin is considered as hit.  
+
+
 * **Output:**  
-The below figure shows the output of the ecplicit bin.
+The below figure shows the output of the ecplicit bin.   
   
 ![1 imp drawio (6)](https://user-images.githubusercontent.com/113421192/194392701-2ca2e380-af70-4483-9bd5-3a9821a71ba6.png)
 
 ![1 imp drawio (7)](https://user-images.githubusercontent.com/113421192/194392730-c1b4a000-2d21-40fc-bdb6-c655d26d76b1.png)  
 
+Denominator depends on number of bins, since only 2 bins are given here so denominator is considered as 2.  
+* During 1st iteration a=4, coverage of b1 is (0/1)*100=0% and b2 is (0/1)=0%, so the average of b1 and b2 is the coverage of c1 that is (0/1+0/1)*100=0%.          
+* During 2nd iteration a=1, coverage of b1 is (0/1)*100=0% and b2 is (0/1)=0%, so the average of b1 and b2 is the coverage of c1 that is (0/1+0/1)*100=0%.              
+* During 3rd iteration a=1, coverage of b1 is (0/1)*100=0% and b2 is (0/1)=0%, so the average of b1 and b2 is the coverage of c1 that is (0/1+0/1)*100=0%.            
+* During 4th iteration a=3, coverage of b1 is (0/1)*100=0% and b2 is (1/1)*100=100%, so the average of b1 and b2 is the coverage of c1 that is (0/1+1/1)*100=50%.  
+* During 5th iteration a=5, coverage of b1 is (0/1)*100=0% and b2 is (0/1)=0%, so the average of b1 and b2 is the coverage of c1 that is (0/1+0/1)*100=50%.  
+            
 **3. Transition bins**  
 
 Transitional functional point bin is used to examine the legal transitions of a value. SystemVerilog allows to specifies one or more sets of ordered value transitions of the coverage point.  
