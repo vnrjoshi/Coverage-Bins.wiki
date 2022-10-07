@@ -181,7 +181,7 @@ Let's take an example of a single value transition bin for better understanding.
       end  
       endmodule  
 
- 
+ In the above example 2 bins are created for covering the transition of 1 to 2 and 3 to 4  
 **Output:**  
 The below figure shows the output of the single value transition bin. 
 
