@@ -147,7 +147,7 @@ A transitional functional point bin is used to examine the legal transitions of 
 7. Non Consecutive Repetition  
 
 **Single value transition:**  
-Single value transition is specified as < value1 > => < value2 >
+Single value transition is specified as < value1 > => < value2 >,value 1 is followed bt value 2.
 
 * **Syntax:**
   
@@ -181,7 +181,8 @@ Let's take an example of a single value transition bin for better understanding.
       end  
       endmodule  
 
- In the above example 2 bins are created for covering the transition of 1 to 2 and 3 to 4  
+ In the above example, 2 bins are created for covering the transition of 'a' from 1 to 2 and 3 to 4.  
+  
 **Output:**  
 The below figure shows the output of the single value transition bin. 
 
@@ -189,9 +190,10 @@ The below figure shows the output of the single value transition bin.
 
 ![1 imp drawio (9)](https://user-images.githubusercontent.com/113421192/194398500-5c95cd3e-1318-4df4-b691-8ae5ce37ba91.png)  
 
+Here for the 'a' variable, there are two bins trans_1 and trans_2. Here there are two transitions, in trans_1 when 'a' hits value 1 it will be in the processing level until it hits value 2. Once 'a' hits value 2 trans_1 will be completed and it gives 50% coverage (average of trans_1 and trans_2). In trans_2 when 'a' hits value 3 it will be in the processing level but it takes the previous coverage (50%). For complete transition 'a' should hit value 4 so that 100% coverage will be achieved. 
 
 **Sequence of transition:**  
-Sequence of transitions is specified as < value1 > => < value2 > => < value3 > => < value4 >
+Sequence of transitions is specified as < value1 > => < value2 > => < value3 > => < value4 >, value 1 is followed by value 2, followed by value 3 and followed by value 4.  
 
 * **Syntax:**
      
@@ -225,6 +227,8 @@ Let's take an example of a sequence of transition bins for better understanding.
        end  
        end  
        endmodule  
+
+In the above example, 2 bins are created for covering the transition of point 'a' from 1 to 2 to 3 and another for 1 to 2 to 4. 
 
 * **Output:**  
 The below figure shows the output of the sequence of transition bin.  
@@ -270,7 +274,9 @@ Let's take an example of a set of transition bins for better understanding.
         $display("val=%d,cov = %.2f %%",a,cg.get_inst_coverage());
         end
         end
-        endmodule
+        endmodule  
+  
+In the above example, bin trans creates 3 bin for covering 1=>3, 2=>3, 1=>4, 2=>4, 3=>5, 4=>5 and 3=>4. .
 
 * **Output:**  
 The below figure shows the output of the set of a transition bins. 
@@ -312,7 +318,9 @@ Let's take an example of consecutive repetitions bin for better understanding.
        $display("val=%d,cov = %.2f %%",a,cg.get_inst_coverage());
        end
        end
-       endmodule
+       endmodule  
+
+Here, trans_item is repeated for repeat_range times, that is 2[*2] is the same as 2=>2 and 4[*3] is the same as 4=>4=>4.  
  
  * **Output:**  
 The below figure shows the output of the consecutive repetitions bin.  
@@ -354,6 +362,8 @@ Let's take an example of a range of repetitions bin for better understanding.
         end    
         end  
         endmodule  
+
+An example of a range of repetition is 2 [* 3:5] is the same as 2=>2=>2, 2=>2=>2=>2, 2=>2=>2=>2=> 
 
  
 * **Output:**   
@@ -490,12 +500,20 @@ Let's take the example of ignore bin for better understanding.
        end  
        endmodule  
 
+In the above example, the total possible values for 'a' are 0 to 7. Ignore_bins specified to ignored values 1 and 2. So the Expected values are 0 and 3. Out of these expected values, only 0 and 3 are generated.  
+
 * **Output:**  
 The below figure shows the output of the ignore bin.    
 
 ![vv drawio (6)](https://user-images.githubusercontent.com/113421192/194480564-eb6a7aa4-b944-4543-b2a0-e2b1a052fda9.png)
 
-![vv drawio (7)](https://user-images.githubusercontent.com/113421192/194480579-0c8a7cb8-902b-49ff-bdbd-6f6420e7796b.png)
+![vv drawio (7)](https://user-images.githubusercontent.com/113421192/194480579-0c8a7cb8-902b-49ff-bdbd-6f6420e7796b.png)   
+
+In the above example value 1 and value 2 are considered to be ignored that is whenever 'a' hits that value it will take the previous coverage.  
+* When a = 0, covearge of c1 is (1/2)*100= 50% (value 0 is not ignored)   
+* When a = 1, covearge of c1 = 50% (value 1 is ignored, it takes previous coverage)   
+* When a = 2, covearge of c1 = 50% (value 2 is ignored, it takes previous coverage)   
+* When a = 3, covearge of c1 is (2/2)*100= 100% (value 3 is not ignored)    
   
 
 **6. Illegal bins** 
@@ -539,5 +557,7 @@ The below figure shows the output of the illegal bin.
 
 ![vv drawio (4)](https://user-images.githubusercontent.com/113421192/194478449-cd29092d-5f66-4a31-ac77-8f58f0748bc8.png)  
 
-![vv drawio (5)](https://user-images.githubusercontent.com/113421192/194478484-7fa4f21d-e7d2-4e96-a27d-0e3a80b7ff7f.png)
+![vv drawio (5)](https://user-images.githubusercontent.com/113421192/194478484-7fa4f21d-e7d2-4e96-a27d-0e3a80b7ff7f.png)    
+
+In the above example value 7 is considered to be illegal, so when value 7 is hit we will get an error as "Illegal state bin was hit". 
 
