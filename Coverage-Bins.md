@@ -30,6 +30,7 @@ While defining cover point, if you are not specifing any bins, then it creates a
 `Coverpoint_name: coverpoint variable;`
 
 * **Example:**  
+Let's take an example of implicit bin for better understanding.  
  
              module implicit_bin;  
              bit [2:0] a;  
@@ -49,13 +50,15 @@ While defining cover point, if you are not specifing any bins, then it creates a
              $display("a=%d, coverage = %0.2f %%",a,cg.get_inst_coverage());
              end
              end
-             endmodule
+             endmodule  
+
+In the above code, 
 
 * **Output:**  
-
-![1 imp drawio (1)](https://user-images.githubusercontent.com/113421192/194387339-4a32456d-4e76-44fe-b80b-39e5e2f28fae.png)  
-
+The below figure shows the output of the implicit bin.
   
+![1 imp drawio (1)](https://user-images.githubusercontent.com/113421192/194387339-4a32456d-4e76-44fe-b80b-39e5e2f28fae.png)    
+
 ![1 imp drawio (5)](https://user-images.githubusercontent.com/113421192/194388611-c3e86b36-6a86-4fba-903d-eed35564e7b3.png)
 
 
@@ -70,6 +73,7 @@ Explicit bin creation is recommended method. Not all values are interesting or r
 `Coverpoint_name: coverpoint variable{bins bin_name = {values};}`  
 
 * **Example:**  
+Let's take an example of explicit bin for better understanding.  
 
        module explicit_bin;  
        bit [2:0] a;  
@@ -95,6 +99,7 @@ Explicit bin creation is recommended method. Not all values are interesting or r
        endmodule  
   
 * **Output:**  
+The below figure shows the output of the ecplicit bin.
   
 ![1 imp drawio (6)](https://user-images.githubusercontent.com/113421192/194392701-2ca2e380-af70-4483-9bd5-3a9821a71ba6.png)
 
@@ -111,7 +116,7 @@ Transitional functional point bin is used to examine the legal transitions of a 
               {   
               bins u[] = (value1=>value2);   
               }   
-         endgroup  
+           
 
 
 **Type of Transitions:**
@@ -131,9 +136,10 @@ Single value transition is specified as < value1 > => < value2 >
   
            coverpoint_name: coverpoint variable {bins bin 1 = (value1 => value2);  
                                              ...    
-                                             bins bin N = (value1 => value2);  
+                                             bins bin N = (value1 => value2); } 
 
 * **Example:**  
+Let's take an example of single value transition bin for better understanding.    
 
        module single_val_tran_bin;  
        bit [0:3] a;  
@@ -159,8 +165,8 @@ Single value transition is specified as < value1 > => < value2 >
       endmodule  
 
  
-  
 **Output:**  
+The below figure shows the output of the single value transition bin. 
 
 ![1 imp drawio (8)](https://user-images.githubusercontent.com/113421192/194398444-1e3954ab-28d3-4766-8ecf-6682aaf53f81.png)  
 
@@ -174,39 +180,221 @@ Sequence of transitions is specified as < value1 > => < value2 > => < value3 > =
      
            coverpoint_name: coverpoint variable {bins bin 1 = (value 1 => value 2 => value 3);
                                                 ...
-                                                 bins bin N = (value 1 => value 2 => value 3 => value 4);
+                                                 bins bin N = (value 1 => value 2 => value 3 => value 4); } 
+
+* **Example:**  
+Let's take an example of sequence of transition bin for better understanding.  
+ 
+        module sequence_of_trans_bin;  
+        bit [0:2] a;  
+        bit [0:2] values[$] = '{1,2,3,4};  
+    
+        covergroup cov_grp;  
+        c1 : coverpoint a {  
+                           bins tran_1 = (1=>2=>3);  
+                           bins tran_2 = (1=>2=>4);  
+                          }
+   
+       endgroup  
+   
+       cov_grp cg = new();  
+       initial  
+       begin  
+       foreach(values[i])  
+       begin  
+       a  = values[i];  
+       cg.sample();  
+       $display("val=%d,cov = %.2f %%",a,cg.get_inst_coverage());  
+       end  
+       end  
+       endmodule  
+
+* **Output:**  
+The below figure shows the output of the sequence of transition bin.  
+ 
+![vv drawio](https://user-images.githubusercontent.com/113421192/194469882-4ae63d69-852e-469a-bc97-2c9022952fb5.png)  
+
+![vv drawio (1)](https://user-images.githubusercontent.com/113421192/194469971-c19d611d-f6cd-4619-89d9-d3f7288c6a78.png)
+
+
 
 **Set of transition:**  
 The set of transitions is specified as <transition_set1> => <transition_set2>
 
 * **Syntax:**
 
-        coverpoint_name: coverpoint variable {bins bin 1[] = (transition_set 1 => transition_set 2);  
+        coverpoint_name: coverpoint variable {bins bin 1[] = (transition_set 1 => transition_set 2); }
+
+
+
+* **Example:**  
+Let's take an example of set of transition bin for better understanding.  
+
+        module set_of_trans_bin;
+        bit [0:3] a;
+        bit [0:2] values[$]= '{1,2,3,4,5};
+ 
+        covergroup cov_grp;
+        c1 : coverpoint a {
+                          bins tran_1 = (1,2=>3,4);
+                          bins tran_2 = (3,4=>5);
+                          bins tran_3 = (1,3=>4);
+                          }
+ 
+        endgroup
+ 
+        cov_grp cg = new();
+        initial
+        begin
+        foreach(values[i])
+        begin
+        a = values[i];
+        cg.sample();
+        $display("val=%d,cov = %.2f %%",a,cg.get_inst_coverage());
+        end
+        end
+        endmodule
+
+* **Output:**  
+The below figure shows the output of the set of transition bin. 
+
+![vv drawio (2)](https://user-images.githubusercontent.com/113421192/194472766-83f90add-d130-4522-8377-76d80c1d4575.png)  
+
+![vv drawio (3)](https://user-images.githubusercontent.com/113421192/194472799-2f97b883-7b73-429d-bc53-bf56b4da2bae.png)
+
 
 **Consecutive Repetitions:**  
 The range of repetition is specified as <transition_value> [*< repeat_value >]   
  
 * **Syntax:** 
 
-         coverpoint_name: coverpoint variable {bins bin 1[] = (transition_value[*< return_value >]);  
+         coverpoint_name: coverpoint variable {bins bin 1[] = (transition_value[*< return_value >]); }
 
-**Range of repetition:**  
+* **Example:**  
+Let's take an example of consecutive repetitions bin for better understanding.  
+
+       module consec_repeat_bin;  
+       bit [0:3] a;  
+       bit [0:2] values[$]= '{2,2,4,4,4};  
+    
+       covergroup cov_grp;  
+       c1 : coverpoint a {  
+                          bins tran_1 = (2[*2]);
+                          bins tran_2 = (4[*3]);
+                         }
+ 
+       endgroup
+ 
+       cov_grp cg = new();
+       initial
+       begin
+       foreach(values[i])
+       begin
+       a = values[i];
+       cg.sample();
+       $display("val=%d,cov = %.2f %%",a,cg.get_inst_coverage());
+       end
+       end
+       endmodule
+ 
+ * **Output:**  
+The below figure shows the output of the consecutive repetitions bin.  
+
+![vv drawio (10)](https://user-images.githubusercontent.com/113421192/194485387-ab87a046-64e7-49df-8945-efee45f2b53f.png)
+
+![vv drawio (11)](https://user-images.githubusercontent.com/113421192/194485414-bd751b43-c18e-484d-a311-2aee41e9669a.png)
+
+
+**Range of repetition:**   
 The range of repetition can be specified as <transition_value> [*<repeat_range>]   
 
 * **Syntax:**  
   
-        coverpoint_name: coverpoint variable {bins bin 1[] = (transition_value[*< return_value >]);  
+        coverpoint_name: coverpoint variable {bins bin 1[] = (transition_value[*< return_value >]); }  
 
-**Goto repetition:**  
+* **Example:**  
+Let's take an example of range of repetitions bin for better understanding.  
+
+        module range_of_repeat_bin;  
+        bit [0:3] a;  
+        bit [0:2] values[$]= '{2,3,2,2,2,2,4,4};  
+    
+        covergroup cov_grp;  
+        c1 : coverpoint a {  
+                           bins tran_1 = (2[*3:5]);
+                           bins tran_2 = (4[*3]);
+                           }  
+   
+        endgroup  
+        cov_grp cg = new();  
+        initial  
+        begin  
+        foreach(values[i])  
+        begin  
+        a = values[i];  
+        cg.sample();  
+        $display("val=%d,cov = %.2f %%",a,cg.get_inst_coverage());  
+        end    
+        end  
+        endmodule  
+
+ 
+* **Output:**   
+The below figure shows the output of the ranfe of repetitions bin.   
+
+![vv drawio (12)](https://user-images.githubusercontent.com/113421192/194486948-65cf1469-1452-48a5-87f1-7a513b1fcdd0.png)
+
+![vv drawio (13)](https://user-images.githubusercontent.com/113421192/194486973-fbf9b6dc-6d22-4214-b554-226e9644ab51.png)
+  
+
+**Goto repetition:**    
+The goto repetition is specified using trans_item [-> repeat_range].  
+Repeat_range is specified for the required number of occurrences of a particular value. Any number of sample points can occur before the first occurrence of the specified value and any number of sample points can occur between each occurrence of the specified value. The transition following the goto repetition must immediately follow the last occurrence of the repetition.  
 
 * **Syntax:**  
+       coverpoint_name: coverpoint variable {bins bin 1[] = (transition_item[->repeat_range]); }  
+
+* **Example:**  
+Let's take an example of goto repetitions bin for better understanding. 
+
+       module goto_repeat_bin;  
+       bit [0:3] a;  
+       bit [0:2] values[$]= '{1,2,3,4,3,4,2,3,4,5};  
+       covergroup cov_grp;  
+       c1 : coverpoint a {  
+                         bins tran_1 = (1=>4[->3]=>5);  
+                         //bins tran_2 = (1=>3[=3]=>4);  
+                         }   
+       endgroup  
+   
+       cov_grp cg = new();  
+       initial  
+       begin  
+       foreach(values[i])  
+       begin  
+       a = values[i];  
+       cg.sample();  
+       $display("val=%d,cov = %.2f %%",a,cg.get_inst_coverage());  
+       end  
+       end  
+       endmodule  
+
+
+* **Output:**  
+The below figure shows the output of the goto repetitions bin.  
+
+![vv drawio (14)](https://user-images.githubusercontent.com/113421192/194492662-93fdcbdb-240e-4a32-bd22-28b5445ddd4a.png)
+
+![vv drawio (15)](https://user-images.githubusercontent.com/113421192/194492726-bacb44cb-c4a5-4b98-8289-5fb79b7ddef9.png)
+
 
 **Non-consecutive repetition:**  
 The non-consecutive repetition can be specified as <transition_value> [= <repeat_range>]
 
 * **Syntax:**  
   
-         coverpoint_name: coverpoint variable {bins bin 1 = (transition_value[= < repeat_range >]=> value);  
+         coverpoint_name: coverpoint variable {bins bin 1 = (transition_value[= < repeat_range >]=> value); }
+   
 
 **4. Wildcard bins**
  
@@ -214,17 +402,84 @@ The non-consecutive repetition can be specified as <transition_value> [= <repeat
 
 * **Syntax:**   
  
-       wildcard bins p = {4’b11??};
+       wildcard bins p = {4’b11??};  
+
+* **Example:**  
+Let's take an example of wildcard bin for better understanding.   
+
+      module wildcard_bin;  
+      bit [0:3] a;  
+      bit [0:3] values[$]= '{4'b1000,4'b1001,4'b1010,4'b1011};  
+  
+      covergroup cov_grp;  
+      c1 : coverpoint a {  
+                         wildcard bins b1 ={4'b100x};  
+                         wildcard bins b2 ={4'b101x};  
+                        } 
+      endgroup  
+ 
+      cov_grp cg = new();
+      initial  
+      begin  
+      foreach(values[i])  
+      begin  
+      a = values[i];  
+      cg.sample();  
+      $display("val=%d,cov = %.2f %%",a,cg.get_inst_coverage());  
+      end  
+      end  
+      endmodule  
+  
+
+* **Output:**  
+The below figure shows the output of the wildcard bin.  
+
+![vv drawio (8)](https://user-images.githubusercontent.com/113421192/194482933-15152cf5-8397-4bd5-b534-a0968b6eda13.png)  
+
+![vv drawio (9)](https://user-images.githubusercontent.com/113421192/194482962-00a9cc0a-e338-44a2-85a1-577b284f5ab4.png)  
+
       
-
-**5. Ignore bins**
-
+**5. Ignore bins**  
 A set of values or transitions related to a coverage-point can be explicitly excluded from coverage by specifying them as ignore_bins.  
 
 * **Syntax:**
 
       ignore_bins ivals = {value1, value3};    
-      ignore_bins itrans = (value1=>value3=>value5);   
+      ignore_bins itrans = (value1=>value3=>value5); }  
+
+* **Example:**  
+Let's take an example of ignore bin for better understanding.  
+
+       module ignore_bin;  
+       bit [0:1] a;  
+       bit [0:1] values[$]= '{0,1,2,3};  
+   
+       covergroup cov_grp;  
+       c1 : coverpoint a {  
+                         ignore_bins b1 ={1,2};  
+                         }  
+ 
+       endgroup  
+   
+       cov_grp cg = new();  
+       initial  
+       begin  
+       foreach(values[i])  
+       begin  
+       a = values[i];  
+       cg.sample();  
+       $display("val=%d,cov = %.2f %%",a,cg.get_inst_coverage());  
+       end  
+       end  
+       endmodule  
+
+* **Output:**  
+The below figure shows the output of the ignore bin.    
+
+![vv drawio (6)](https://user-images.githubusercontent.com/113421192/194480564-eb6a7aa4-b944-4543-b2a0-e2b1a052fda9.png)
+
+![vv drawio (7)](https://user-images.githubusercontent.com/113421192/194480579-0c8a7cb8-902b-49ff-bdbd-6f6420e7796b.png)
+  
 
 **6. Illegal bins** 
 
@@ -233,5 +488,39 @@ A set of values or transitions associated with a coverage-point can be marked as
 * **Syntax:**
 
       illegal_bins bad_vals = {value1, value3, value4, value6};   
-      illegal_bins bad_trans = (value2=>value1=>value9, value5=>value3);   
+      illegal_bins bad_trans = (value2=>value1=>value9, value5=>value3); }  
+
+* **Example:**    
+Let's take an example of illegal bin for better understanding.    
+
+       module illegal;  
+       bit [0:2] y;  
+       bit [0:2] values[$]= '{1,6,3,7,3,4,3,5};  
+    
+       covergroup cg;  
+       cover_point_y : coverpoint y {illegal_bins b1 = {7};  
+                                    }  
+  
+       endgroup  
+  
+       cg cg_inst = new();  
+       initial  
+       begin  
+       foreach(values[i])  
+       begin  
+       y = values[i];  
+   
+       cg_inst.sample();  
+   
+       $display("val =%d, cov = %0.2f %%",y,cg_inst.get_inst_coverage());  
+       end  
+       end      
+       endmodule  
+
+* **Output:**  
+The below figure shows the output of the illegal bin.  
+
+![vv drawio (4)](https://user-images.githubusercontent.com/113421192/194478449-cd29092d-5f66-4a31-ac77-8f58f0748bc8.png)  
+
+![vv drawio (5)](https://user-images.githubusercontent.com/113421192/194478484-7fa4f21d-e7d2-4e96-a27d-0e3a80b7ff7f.png)
 
