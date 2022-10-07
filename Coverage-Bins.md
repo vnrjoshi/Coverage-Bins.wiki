@@ -1,8 +1,8 @@
 # Coverage Bins  
 
-Coverpoint must be declared inside the covergroup, it can contain one or more coverage points. A coverage point can be an integral variable or an expression. Each coverage point is associated with “bins”.  
+Coverpoint must be declared inside the cover group, it can contain one or more coverage points. A coverage point can be an integral variable or an expression. Each coverage point is associated with “bins”.  
 
-Coverage-point bin associates a name and a count with a sequence of value or a set of values transitions. If the bin selects a set of values, the count is incremented every time the coverage point matches one of the values in the set. If the bin selects a sequence of value transitions, the count is incremented every time the coverage point matches the entire sequence of value transitions.
+Coverage-point bin associates a name and a count with a sequence of values or a set of values transitions. If the bin selects a set of values, the count is incremented every time the coverage point matches one of the values in the set. If the bin selects a sequence of value transitions, the count is incremented every time the coverage point matches the entire sequence of value transitions.
 
 * **Syntax:**   
 
@@ -24,13 +24,13 @@ Bins can be created implicitly(automatic) or explicitly.
 
 **1. Automatic or Implicit bins** 
  
-While defining cover point, if you are not specifing any bins, then it creates automatic bins for cover points. The number of bins created can be controlled by `auto_bin_max` parameter. 
+While defining cover points, if you are not specifying any bins, then it creates automatic bins for cover points. The number of bins created can be controlled by `auto_bin_max` parameter. 
 
 * **Syntax:**    
 `Coverpoint_name: coverpoint variable;`
 
 * **Example:**  
-Let's take an example of implicit bin for better understanding.  
+Let's take an example of an implicit bin for better understanding.  
  
              module implicit_bin;  
              bit [2:0] a;  
@@ -52,7 +52,7 @@ Let's take an example of implicit bin for better understanding.
              end
              endmodule  
 
-Here variable 'a' can have 8 values that is [0-7]. In implicit automatically bins are created. 
+Here variable 'a' can have 8 values that are [0-7]. Here automatic bins are created. 
 
 * **Output:**  
 The below figure shows the output of the implicit bin.
@@ -71,15 +71,15 @@ Here bins will be automatically created, since it has 8 values 8 bins will be cr
 
 **2. Explicit bins**
 
-`bins` keyword is used to declare the bins explicitly to a variable.  
+The `bins` keyword is used to declare the bins explicitly to a variable.  
  
-Explicit bin creation is recommended method. Not all values are interesting or relevant in a cover point, so when an user knows the exact values going to cover, then an user can use explicit bins. Explicit bins are declared within curly braces { } along with the bins keyword followed by bin name and variable value/range, immediately after the coverpoint identifier.  
+Explicit bin creation is recommended method. Not all values are interesting or relevant in a cover point, so when a user knows the exact values going to cover, then a user can use explicit bins. Explicit bins are declared within curly braces { } along with the bins keyword followed by bin name and variable value/range, immediately after the coverpoint identifier.  
 
 * **Syntax:**  
 `Coverpoint_name: coverpoint variable{bins bin_name = {values};}`  
 
 * **Example:**  
-Let's take an example of explicit bin for better understanding.  
+Let's take an example of an explicit bin for better understanding.  
 
        module explicit_bin;  
        bit [2:0] a;  
@@ -104,18 +104,18 @@ Let's take an example of explicit bin for better understanding.
        end    
        endmodule  
   
-Here variable 'a' can have 8 values that is [0-7], for 'a' variable c1 is the coverpoint which has two bins- b1=2 and b2=3.      
-When 'a' gets any of this bin value that particular bin is considered as hit.  
+Here variable 'a' can have 8 values that are [0-7], for 'a' variable c1 is the cover-point which has two bins- b1=2 and b2=3.      
+When 'a' gets any of this bin value that particular bin is considered a hit.  
 
 
 * **Output:**  
-The below figure shows the output of the ecplicit bin.   
+The below figure shows the output of the explicit bin.   
   
 ![1 imp drawio (6)](https://user-images.githubusercontent.com/113421192/194392701-2ca2e380-af70-4483-9bd5-3a9821a71ba6.png)
 
 ![1 imp drawio (7)](https://user-images.githubusercontent.com/113421192/194392730-c1b4a000-2d21-40fc-bdb6-c655d26d76b1.png)  
 
-Denominator depends on number of bins, since only 2 bins are given here so denominator is considered as 2.  
+The denominator depends on the number of bins, since only 2 bins are given here so the denominator is considered as 2.  
 * During 1st iteration a=4, coverage of b1 is (0/1)*100=0% and b2 is (0/1)=0%, so the average of b1 and b2 is the coverage of c1 that is (0/1+0/1)*100=0%.          
 * During 2nd iteration a=1, coverage of b1 is (0/1)*100=0% and b2 is (0/1)=0%, so the average of b1 and b2 is the coverage of c1 that is (0/1+0/1)*100=0%.              
 * During 3rd iteration a=1, coverage of b1 is (0/1)*100=0% and b2 is (0/1)=0%, so the average of b1 and b2 is the coverage of c1 that is (0/1+0/1)*100=0%.            
@@ -124,7 +124,7 @@ Denominator depends on number of bins, since only 2 bins are given here so denom
             
 **3. Transition bins**  
 
-Transitional functional point bin is used to examine the legal transitions of a value. SystemVerilog allows to specifies one or more sets of ordered value transitions of the coverage point.  
+A transitional functional point bin is used to examine the legal transitions of a value. SystemVerilog allows specifies one or more sets of ordered value transitions of the coverage point.  
 
 * **Syntax:**
 
@@ -156,7 +156,7 @@ Single value transition is specified as < value1 > => < value2 >
                                              bins bin N = (value1 => value2); } 
 
 * **Example:**  
-Let's take an example of single value transition bin for better understanding.    
+Let's take an example of a single value transition bin for better understanding.    
 
        module single_val_tran_bin;  
        bit [0:3] a;  
@@ -200,7 +200,7 @@ Sequence of transitions is specified as < value1 > => < value2 > => < value3 > =
                                                  bins bin N = (value 1 => value 2 => value 3 => value 4); } 
 
 * **Example:**  
-Let's take an example of sequence of transition bin for better understanding.  
+Let's take an example of a sequence of transition bins for better understanding.  
  
         module sequence_of_trans_bin;  
         bit [0:2] a;  
@@ -245,7 +245,7 @@ The set of transitions is specified as <transition_set1> => <transition_set2>
 
 
 * **Example:**  
-Let's take an example of set of transition bin for better understanding.  
+Let's take an example of a set of transition bins for better understanding.  
 
         module set_of_trans_bin;
         bit [0:3] a;
@@ -273,7 +273,7 @@ Let's take an example of set of transition bin for better understanding.
         endmodule
 
 * **Output:**  
-The below figure shows the output of the set of transition bin. 
+The below figure shows the output of the set of a transition bins. 
 
 ![vv drawio (2)](https://user-images.githubusercontent.com/113421192/194472766-83f90add-d130-4522-8377-76d80c1d4575.png)  
 
@@ -330,7 +330,7 @@ The range of repetition can be specified as <transition_value> [*<repeat_range>]
         coverpoint_name: coverpoint variable {bins bin 1[] = (transition_value[*< return_value >]); }  
 
 * **Example:**  
-Let's take an example of range of repetitions bin for better understanding.  
+Let's take an example of a range of repetitions bin for better understanding.  
 
         module range_of_repeat_bin;  
         bit [0:3] a;  
@@ -357,7 +357,7 @@ Let's take an example of range of repetitions bin for better understanding.
 
  
 * **Output:**   
-The below figure shows the output of the ranfe of repetitions bin.   
+The below figure shows the output of the range of repetitions bin.   
 
 ![vv drawio (12)](https://user-images.githubusercontent.com/113421192/194486948-65cf1469-1452-48a5-87f1-7a513b1fcdd0.png)
 
@@ -369,10 +369,10 @@ The goto repetition is specified using trans_item [-> repeat_range].
 Repeat_range is specified for the required number of occurrences of a particular value. Any number of sample points can occur before the first occurrence of the specified value and any number of sample points can occur between each occurrence of the specified value. The transition following the goto repetition must immediately follow the last occurrence of the repetition.  
 
 * **Syntax:**  
-       coverpoint_name: coverpoint variable {bins bin 1[] = (transition_item[->repeat_range]); }  
+       coverpoint_name: cover-point variable {bins bin 1[] = (transition_item[->repeat_range]); }  
 
 * **Example:**  
-Let's take an example of goto repetitions bin for better understanding. 
+Let's take an example of the goto repetitions bin for better understanding. 
 
        module goto_repeat_bin;  
        bit [0:3] a;  
@@ -415,14 +415,14 @@ The non-consecutive repetition can be specified as <transition_value> [= <repeat
 
 **4. Wildcard bins**
  
- `wildcard` keyword is used for creating multiple states and transitions. In the expression, X, Z, or ? are considered as wildcards for 0 or 1. Wildcard bins can also be defined by transition bins.  
+ The `wildcard` keyword is used for creating multiple states and transitions. In the expression, X, Z, or ? are considered wildcards for 0 or 1. Wildcard bins can also be defined as transition bins.  
 
 * **Syntax:**   
  
        wildcard bins p = {4’b11??};  
 
 * **Example:**  
-Let's take an example of wildcard bin for better understanding.   
+Let's take an example of a wildcard bin for better understanding.   
 
       module wildcard_bin;  
       bit [0:3] a;  
@@ -457,7 +457,7 @@ The below figure shows the output of the wildcard bin.
 
       
 **5. Ignore bins**  
-A set of values or transitions related to a coverage-point can be explicitly excluded from coverage by specifying them as ignore_bins.  
+A set of values or transitions related to a coverage point can be explicitly excluded from coverage by specifying them as ignore_bins.  
 
 * **Syntax:**
 
@@ -465,7 +465,7 @@ A set of values or transitions related to a coverage-point can be explicitly exc
       ignore_bins itrans = (value1=>value3=>value5); }  
 
 * **Example:**  
-Let's take an example of ignore bin for better understanding.  
+Let's take the example of ignore bin for better understanding.  
 
        module ignore_bin;  
        bit [0:1] a;  
@@ -500,7 +500,7 @@ The below figure shows the output of the ignore bin.
 
 **6. Illegal bins** 
 
-A set of values or transitions associated with a coverage-point can be marked as illegal by specifying them as illegal_bins. All values or transitions associated with illegal bins are excluded from coverage. If an illegal value or transition occurs, a runtime error is issued.  
+A set of values or transitions associated with a coverage point can be marked as illegal by specifying them as illegal_bins. All values or transitions associated with illegal bins are excluded from coverage. If an illegal value or transition occurs, a runtime error is issued.  
 
 * **Syntax:**
 
@@ -508,7 +508,7 @@ A set of values or transitions associated with a coverage-point can be marked as
       illegal_bins bad_trans = (value2=>value1=>value9, value5=>value3); }  
 
 * **Example:**    
-Let's take an example of illegal bin for better understanding.    
+Let's take an example of an illegal bin for better understanding.    
 
        module illegal;  
        bit [0:2] y;  
